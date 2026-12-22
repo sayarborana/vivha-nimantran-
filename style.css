@@ -1,0 +1,324 @@
+/* =====================================================
+   style.css — शादी का डिजिटल कार्ड
+   रंग: गहरा मरून + सुनहरा + क्रीम (असली छपे कार्ड जैसा)
+   ===================================================== */
+:root{
+  --wine:#3d0912;
+  --maroon:#6a1020;
+  --ink:#52101c;
+  --gold:#c9972f;
+  --gold-dk:#8f6310;
+  --gold-lt:#f6dd93;
+  --paper:#fff8e8;
+  --cream:#fbefd3;
+  --saffron:#d9731a;
+  --display:"Yatra One","Tiro Devanagari Hindi","Noto Serif Devanagari",serif;
+  --body:"Tiro Devanagari Hindi","Noto Serif Devanagari",Georgia,serif;
+  --gold-grad:linear-gradient(135deg,#f8e3a0 0%,#c9972f 38%,#f3d98b 58%,#9a6c14 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--body);color:var(--ink);line-height:1.7;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(201,151,47,.18),transparent 40%),
+    radial-gradient(circle at 80% 90%,rgba(201,151,47,.12),transparent 40%),
+    var(--wine);
+  min-height:100vh;overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+
+/* ---------- स्वागत द्वार ---------- */
+#gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
+.door{
+  position:absolute;top:0;bottom:0;width:50.2%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%,rgba(246,221,147,.08) 0 2px,transparent 2px 26px),
+    linear-gradient(180deg,#4a0b17,#2d060d);
+  transition:transform 1.5s cubic-bezier(.75,0,.2,1);
+  box-shadow:inset 0 0 0 6px var(--wine),inset 0 0 0 8px var(--gold);
+}
+.door-l{left:0;border-right:3px solid var(--gold)}
+.door-r{right:0;border-left:3px solid var(--gold)}
+#gate.open .door-l{transform:translateX(-101%)}
+#gate.open .door-r{transform:translateX(101%)}
+.gate-body{
+  position:relative;z-index:2;text-align:center;padding:28px 22px;max-width:420px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:opacity .6s,transform .6s;
+}
+#gate.open .gate-body{opacity:0;transform:scale(1.15);pointer-events:none}
+.om{
+  width:84px;height:84px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--display);font-size:46px;line-height:1;color:var(--wine);
+  background:var(--gold-grad);box-shadow:0 0 0 5px var(--wine),0 0 0 7px var(--gold),0 0 40px rgba(246,221,147,.55);
+  animation:glow 2.8s ease-in-out infinite;
+}
+@keyframes glow{50%{box-shadow:0 0 0 5px var(--wine),0 0 0 7px var(--gold),0 0 64px rgba(246,221,147,.9)}}
+.gate-small{color:var(--gold-lt);letter-spacing:.06em;font-size:1.05rem;margin-top:8px}
+.welcome{
+  font-family:var(--display);font-weight:400;font-size:clamp(3rem,15vw,4.6rem);line-height:1.15;
+  background:linear-gradient(100deg,#f8e3a0 0%,#e8b64b 30%,#fff2c2 50%,#c9972f 70%,#f8e3a0 100%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 4s linear infinite,rise 1.4s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.gate-sub{font-family:var(--display);font-size:1.5rem;color:#fff3d1;animation:rise 1.4s .3s both}
+.gate-tiny{color:rgba(255,243,209,.75);font-size:.95rem;max-width:30ch;animation:rise 1.4s .5s both}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:46px;padding:10px 22px;border-radius:999px;border:0;text-decoration:none;
+  font-family:var(--display);font-size:1.05rem;transition:transform .2s,box-shadow .2s;
+}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold-grad);color:var(--wine);box-shadow:0 6px 18px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.4)}
+.btn.ghost{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--gold)}
+#openBtn{margin-top:14px;animation:rise 1.4s .8s both,pulse 2.4s 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(246,221,147,.18),0 6px 18px rgba(0,0,0,.28)}}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+
+/* ---------- संगीत और पंखुड़ियाँ ---------- */
+.music{
+  position:fixed;right:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--gold-grad);color:var(--wine);font-size:22px;box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+.music.on{animation:spin 6s linear infinite}
+.music.off::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:3px;background:var(--wine);transform:rotate(-35deg);border-radius:2px}
+@keyframes spin{to{transform:rotate(360deg)}}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.petal{
+  position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 0 70% 0;opacity:.85;
+  background:linear-gradient(135deg,#ff9fb0,#e0476a);animation:fall linear infinite;
+}
+.petal.y{background:linear-gradient(135deg,#ffe08a,#f0a52b)}
+@keyframes fall{
+  0%{transform:translate3d(0,-30px,0) rotate(0)}
+  50%{transform:translate3d(var(--dx),55vh,0) rotate(180deg)}
+  100%{transform:translate3d(calc(var(--dx)*-.4),110vh,0) rotate(380deg)}
+}
+
+/* ---------- कार्ड का ढाँचा ---------- */
+.stage{display:flex;justify-content:center;padding:18px 10px 60px}
+.sheet{width:100%;max-width:520px}
+.pearl{
+  padding:14px;border-radius:14px;
+  background:radial-gradient(circle,#fbe9ad 0 2.6px,#b98625 3px 4.6px,transparent 5px) center/14px 14px,var(--maroon);
+  box-shadow:0 24px 60px rgba(0,0,0,.5);
+}
+.paper{
+  border-radius:6px;overflow:hidden;padding:0 20px 30px;
+  background:
+    radial-gradient(circle at 50% 0,rgba(201,151,47,.18),transparent 55%),
+    repeating-linear-gradient(45deg,rgba(201,151,47,.05) 0 2px,transparent 2px 12px),
+    var(--paper);
+  box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 6px var(--paper),inset 0 0 0 7px rgba(201,151,47,.6);
+}
+section,header,footer{padding-top:34px}
+.h{
+  font-family:var(--display);font-weight:400;text-align:center;color:var(--maroon);
+  font-size:1.65rem;line-height:1.3;margin-bottom:18px;
+}
+.h::after{
+  content:"";display:block;width:92px;height:10px;margin:8px auto 0;
+  background:
+    radial-gradient(circle,var(--gold) 0 3px,transparent 3.5px) center/10px 10px no-repeat,
+    linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent) center/100% 2px no-repeat;
+}
+.rule{display:flex;align-items:center;gap:12px;color:var(--gold-dk);margin:16px 0}
+.rule::before,.rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ---------- शुरुआत ---------- */
+.hero{text-align:center;padding-top:44px}
+.om.small{width:58px;height:58px;font-size:32px;margin:0 auto;animation:none;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--gold)}
+.kicker{margin-top:14px;color:var(--gold-dk);font-size:1.05rem}
+.title{
+  font-family:var(--display);font-weight:400;font-size:clamp(2.8rem,13vw,4rem);line-height:1.2;
+  color:var(--maroon);text-shadow:0 2px 0 rgba(201,151,47,.35);margin:2px 0 4px;
+}
+.lead{max-width:24ch;margin:0 auto;font-size:1.12rem}
+.scroll-hint{margin:22px auto 0;width:22px;height:36px;border:2px solid var(--gold);border-radius:14px;position:relative}
+.scroll-hint span{position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold-dk);animation:wheel 1.8s infinite}
+@keyframes wheel{60%{transform:translateY(12px);opacity:0}}
+
+/* ---------- फोटो फ्रेम ---------- */
+:root{--pearls:radial-gradient(circle,#fff3c9 0 2.3px,#b98625 2.8px 4.3px,transparent 4.8px) center/13px 13px,linear-gradient(#6a1020,#4a0b17)}
+.frame{position:relative}
+.frame-in{overflow:hidden;background:var(--cream)}
+.frame-in img{width:100%;height:100%;object-fit:cover}
+.toran{display:block;width:calc(100% + 40px);height:auto;margin:0 -20px 4px;filter:drop-shadow(0 6px 6px rgba(61,9,18,.25))}
+.crown,.drop{position:absolute;left:50%;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(61,9,18,.4))}
+.crown{width:104px;height:66px;margin-left:-52px;top:-48px}
+.crown.sm{width:64px;height:41px;margin-left:-32px;top:-29px}
+.drop{width:54px;height:35px;margin-left:-27px;bottom:-27px;transform:rotate(180deg)}
+
+/* जोड़ी का फ्रेम: मेहराब + मोतियों की माला */
+.couple{padding-top:0}
+.arch{
+  margin:34px auto 0;padding:20px;border-radius:50% 50% 20px 20px / 20% 20% 20px 20px;
+  background:var(--pearls);
+  box-shadow:0 0 0 3px #f3d98b,0 0 0 6px #9a6c14,0 0 0 8px #f3d98b,0 22px 40px rgba(61,9,18,.38);
+}
+.arch .frame-in{aspect-ratio:3/4;border:4px solid #e2b64f;border-radius:50% 50% 8px 8px / 19% 19% 8px 8px;box-shadow:0 0 0 3px #6a1020,inset 0 0 0 2px #6a1020}
+.arch .frame-in img{object-position:center 18%}
+
+/* नाम */
+.names{margin-top:46px;text-align:center}
+.who{display:flex;flex-direction:column;align-items:center}
+.hon{font-size:1.1rem;color:var(--gold-dk)}
+.nm{font-family:var(--display);font-size:clamp(2.6rem,12vw,3.5rem);line-height:1.2;color:var(--maroon);text-shadow:0 2px 0 rgba(201,151,47,.3)}
+.par{font-size:.95rem;color:#6e2a35;line-height:1.5}
+.sang{margin:12px 0;display:flex;align-items:center;gap:12px;justify-content:center}
+.sang::before,.sang::after{content:"";width:64px;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+.sang::after{transform:scaleX(-1)}
+.sang span{
+  font-family:var(--display);font-size:1.5rem;color:var(--wine);padding:2px 22px 4px;border-radius:999px;
+  background:var(--gold-grad);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--gold)
+}
+
+/* अलग-अलग फोटो */
+.singles{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding-top:58px}
+.single{text-align:center;filter:drop-shadow(0 14px 12px rgba(61,9,18,.3))}
+.single .frame-in{aspect-ratio:4/5}
+.single figcaption{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.single figcaption small{font-size:.9rem;color:var(--gold-dk)}
+.plate{
+  font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.3;color:var(--gold-lt);
+  padding:4px 18px 6px;border-radius:999px;background:linear-gradient(#6a1020,#4a0b17);
+  box-shadow:0 0 0 2px #e2b64f,0 0 0 4px #6a1020
+}
+/* दुल्हन: मेहराब + मोती + कमल */
+.frame.bride{
+  padding:13px;border-radius:50% 50% 14px 14px / 16% 16% 14px 14px;background:var(--pearls);
+  box-shadow:0 0 0 2.5px #f3d98b,0 0 0 5px #9a6c14,0 0 0 6.5px #f3d98b;
+}
+.frame.bride .frame-in{border:3px solid #e2b64f;border-radius:50% 50% 6px 6px / 14% 14% 6px 6px;box-shadow:0 0 0 2px #6a1020}
+/* दूल्हा: कटे कोनों वाला राजसी फ्रेम */
+.frame.groom{
+  --cut:20px;padding:13px;background:var(--pearls);
+  clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
+}
+.frame.groom::before{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(135deg,#f8e3a0,#c9972f 40%,#f3d98b 60%,#9a6c14);
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  padding:3px;
+}
+.frame.groom .frame-in{
+  border:3px solid #e2b64f;box-shadow:0 0 0 2px #6a1020;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+}
+.jewel{position:absolute;left:50%;z-index:3;width:12px;height:12px;margin-left:-6px;background:var(--gold-grad);transform:rotate(45deg);box-shadow:0 0 0 2px #6a1020}
+.jewel.t{top:-1px}.jewel.b{bottom:-1px}
+
+/* ---------- निमंत्रण ---------- */
+.invite{text-align:center}
+.blessing{font-size:1.12rem;max-width:30ch;margin:0 auto}
+.doha{margin-top:14px;font-size:1rem;color:var(--maroon);font-style:italic}
+
+/* ---------- काउंटडाउन ---------- */
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.clock div{
+  text-align:center;padding:12px 2px 8px;border-radius:12px;color:var(--gold-lt);
+  background:linear-gradient(180deg,var(--maroon),var(--wine));
+  box-shadow:inset 0 0 0 1px var(--gold),0 8px 16px rgba(61,9,18,.25);
+}
+.clock b{display:block;font-family:var(--display);font-weight:400;font-size:1.9rem;line-height:1.1}
+.clock span{font-size:.85rem;color:#fff3d1}
+.clock.done{display:block;text-align:center;font-family:var(--display);font-size:1.4rem;color:var(--maroon)}
+
+/* ---------- कार्यक्रम ---------- */
+.timeline{list-style:none;position:relative;padding:4px 0}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--gold),var(--gold-dk))}
+.ev{position:relative;width:calc(50% - 22px);margin-bottom:16px;padding:12px 12px 10px;border-radius:14px;text-align:center;background:#fffdf5;box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 18px rgba(61,9,18,.12)}
+.ev:nth-child(odd){margin-right:auto}
+.ev:nth-child(even){margin-left:auto}
+.ev::after{content:"";position:absolute;top:22px;width:14px;height:14px;border-radius:50%;background:var(--gold-grad);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--maroon)}
+.ev:nth-child(odd)::after{right:-30px}
+.ev:nth-child(even)::after{left:-30px}
+.ev i{font-style:normal;font-size:1.6rem;display:block;line-height:1.2}
+.ev h4{font-family:var(--display);font-weight:400;font-size:1.12rem;color:var(--maroon);line-height:1.3}
+.ev p{font-size:.88rem;line-height:1.45}
+.ev p.t{margin-top:4px;padding-top:4px;border-top:1px dashed var(--gold);font-weight:700;color:var(--maroon)}
+.barat{margin-top:12px;padding:14px;border-radius:12px;text-align:center;background:var(--cream);box-shadow:inset 0 0 0 1.5px var(--gold);font-size:.98rem}
+
+/* ---------- गैलरी स्लाइडर ---------- */
+.slider{position:relative;overflow:hidden;border-radius:18px;padding:14px;background:var(--pearls);box-shadow:0 0 0 3px #f3d98b,0 0 0 6px #9a6c14,0 0 0 8px #f3d98b,0 16px 30px rgba(61,9,18,.32)}
+.viewport{overflow:hidden;border-radius:8px;padding:2px}
+.track{display:flex;transition:transform .8s cubic-bezier(.65,0,.2,1);touch-action:pan-y}
+.slide{min-width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:3px solid #e2b64f;box-shadow:0 0 0 2px #6a1020;background:var(--cream)}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(201,151,47,.4);transition:all .3s}
+.dots button.on{width:26px;border-radius:6px;background:var(--maroon)}
+
+/* ---------- नामावली (और देखें) ---------- */
+details{margin-bottom:10px;border-radius:12px;background:#fffdf5;box-shadow:inset 0 0 0 1.5px var(--gold);overflow:hidden}
+summary{
+  list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  min-height:48px;padding:10px 16px;font-family:var(--display);font-size:1.12rem;color:var(--maroon);cursor:pointer;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--gold-dk);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] summary{background:var(--cream)}
+.lbody{padding:6px 16px 14px;font-size:.98rem;animation:open .4s ease}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}}
+.lbody ul{list-style:none}
+.lbody li{padding:5px 0;border-bottom:1px dashed rgba(201,151,47,.6)}
+.lbody li:last-child{border:0}
+.lbody p+p{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(201,151,47,.6)}
+
+/* ---------- संपर्क ---------- */
+.contact{text-align:center}
+.host{font-family:var(--display);font-size:1.3rem;color:var(--maroon);line-height:1.5}
+.addr{margin-top:6px;font-size:.98rem}
+.actions{margin-top:18px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.calls{display:flex;flex-direction:column;gap:10px}
+.actions .btn{width:100%}
+
+/* ---------- बाल मनुहार ---------- */
+.bal{text-align:center}
+.bal p{
+  padding:18px 16px;border-radius:16px;font-size:1.15rem;color:var(--maroon);font-style:italic;
+  background:linear-gradient(135deg,#fff3d1,var(--cream));box-shadow:inset 0 0 0 1.5px var(--gold)
+}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chips span{
+  padding:3px 16px 5px;border-radius:999px;font-family:var(--display);font-size:1.05rem;color:var(--gold-lt);
+  background:linear-gradient(#6a1020,#4a0b17);box-shadow:0 0 0 1.5px #e2b64f,0 0 0 3px #6a1020
+}
+.foot{text-align:center;color:var(--gold-dk)}
+.foot p{font-family:var(--display);font-size:1.15rem;color:var(--maroon)}
+
+/* ---------- साइड से स्लाइड होकर आने वाला एनिमेशन ---------- */
+.reveal{opacity:0;transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.reveal[data-from="left"]{transform:translateX(-70px)}
+.reveal[data-from="right"]{transform:translateX(70px)}
+.reveal[data-from="up"]{transform:translateY(34px)}
+.reveal.in{opacity:1;transform:none}
+.ev.reveal:nth-child(odd){transform:translateX(-60px)}
+.ev.reveal:nth-child(even){transform:translateX(60px)}
+.ev.reveal.in{transform:none}
+
+#toast{
+  position:fixed;left:50%;bottom:76px;z-index:120;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  max-width:86vw;padding:10px 18px;border-radius:999px;background:var(--wine);color:var(--gold-lt);
+  box-shadow:0 0 0 1.5px var(--gold),0 10px 24px rgba(0,0,0,.4);font-size:.95rem;transition:all .4s;text-align:center
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:600px){
+  .actions{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .calls{flex-direction:row}
+  .actions .btn{width:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  #petals{display:none}
+}
