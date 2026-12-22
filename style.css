@@ -1,6 +1,6 @@
 /* =====================================================
    style.css — शादी का डिजिटल कार्ड
-   रंग: गहरा मरून + सुनहरा + क्रीम (असली छपे कार्ड जैसा)
+   मोबाइल पहले, फिर बड़ी स्क्रीन (डेस्कटॉप) के लिए पूरी चौड़ाई का लेआउट
    ===================================================== */
 :root{
   --wine:#3d0912;
@@ -15,6 +15,9 @@
   --display:"Yatra One","Tiro Devanagari Hindi","Noto Serif Devanagari",serif;
   --body:"Tiro Devanagari Hindi","Noto Serif Devanagari",Georgia,serif;
   --gold-grad:linear-gradient(135deg,#f8e3a0 0%,#c9972f 38%,#f3d98b 58%,#9a6c14 100%);
+  --pearls:radial-gradient(circle,#fff3c9 0 2.1px,#b98625 2.6px 4px,transparent 4.4px) center/12px 12px,linear-gradient(#6a1020,#4a0b17);
+  --pad:24px;
+  --toran:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2280%22%20height%3D%2284%22%20viewBox%3D%220%200%2080%2084%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f8e3a0%22%2F%3E%3Cstop%20offset%3D%22.4%22%20stop-color%3D%22%23c9972f%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23f3d98b%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239a6c14%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%2280%22%20height%3D%226%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%2280%22%20height%3D%221.4%22%20fill%3D%22%236a1020%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%225.0%22%20cy%3D%2217.6%22%20r%3D%224.6%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%225.0%22%20cy%3D%2217.6%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2210.0%22%20cy%3D%2222.2%22%20r%3D%224.6%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2210.0%22%20cy%3D%2222.2%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2215.0%22%20cy%3D%2225.1%22%20r%3D%224.6%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2215.0%22%20cy%3D%2225.1%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2226.0%22%20r%3D%224.6%22%20fill%3D%22%23ea580c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2220.0%22%20cy%3D%2226.0%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2225.0%22%20cy%3D%2225.1%22%20r%3D%224.6%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2225.0%22%20cy%3D%2225.1%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2230.0%22%20cy%3D%2222.2%22%20r%3D%224.6%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2230.0%22%20cy%3D%2222.2%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2235.0%22%20cy%3D%2217.6%22%20r%3D%224.6%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2235.0%22%20cy%3D%2217.6%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2245.0%22%20cy%3D%2217.6%22%20r%3D%224.6%22%20fill%3D%22%23ea580c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2245.0%22%20cy%3D%2217.6%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2250.0%22%20cy%3D%2222.2%22%20r%3D%224.6%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2250.0%22%20cy%3D%2222.2%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2255.0%22%20cy%3D%2225.1%22%20r%3D%224.6%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2255.0%22%20cy%3D%2225.1%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2260.0%22%20cy%3D%2226.0%22%20r%3D%224.6%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2260.0%22%20cy%3D%2226.0%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2265.0%22%20cy%3D%2225.1%22%20r%3D%224.6%22%20fill%3D%22%23ea580c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2265.0%22%20cy%3D%2225.1%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2270.0%22%20cy%3D%2222.2%22%20r%3D%224.6%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2270.0%22%20cy%3D%2222.2%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Ccircle%20cx%3D%2275.0%22%20cy%3D%2217.6%22%20r%3D%224.6%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2275.0%22%20cy%3D%2217.6%22%20r%3D%221.7%22%20fill%3D%22%2392400e%22%20opacity%3D%22.55%22%2F%3E%3Cline%20x1%3D%220%22%20y1%3D%228%22%20x2%3D%220%22%20y2%3D%2242%22%20stroke%3D%22%23b98625%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2214%22%20r%3D%223.9%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2222%22%20r%3D%223.9%22%20fill%3D%22%23ea580c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2230%22%20r%3D%223.9%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2238%22%20r%3D%223.9%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M-5%2044%20Q0%2036%205%2044%20L6%2052%20Q0%2056%20-6%2052%20Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%236a1020%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2256%22%20r%3D%221.8%22%20fill%3D%22%236a1020%22%2F%3E%3Cellipse%20cx%3D%22-6%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%222.6%22%20fill%3D%22%233f7d3a%22%20transform%3D%22rotate%28-35%20-6%2012%29%22%2F%3E%3Cellipse%20cx%3D%226%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%222.6%22%20fill%3D%22%233f7d3a%22%20transform%3D%22rotate%2835%206%2012%29%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%228%22%20x2%3D%2240%22%20y2%3D%2260%22%20stroke%3D%22%23b98625%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2214%22%20r%3D%223.9%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2222%22%20r%3D%223.9%22%20fill%3D%22%23ea580c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2230%22%20r%3D%223.9%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2238%22%20r%3D%223.9%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2246%22%20r%3D%223.9%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2254%22%20r%3D%223.9%22%20fill%3D%22%23ea580c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M35%2062%20Q40%2054%2045%2062%20L46%2070%20Q40%2074%2034%2070%20Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%236a1020%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2274%22%20r%3D%221.8%22%20fill%3D%22%236a1020%22%2F%3E%3Cellipse%20cx%3D%2234%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%222.6%22%20fill%3D%22%233f7d3a%22%20transform%3D%22rotate%28-35%2034%2012%29%22%2F%3E%3Cellipse%20cx%3D%2246%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%222.6%22%20fill%3D%22%233f7d3a%22%20transform%3D%22rotate%2835%2046%2012%29%22%2F%3E%3Cline%20x1%3D%2280%22%20y1%3D%228%22%20x2%3D%2280%22%20y2%3D%2242%22%20stroke%3D%22%23b98625%22%20stroke-width%3D%221.2%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2214%22%20r%3D%223.9%22%20fill%3D%22%23fbbf24%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2222%22%20r%3D%223.9%22%20fill%3D%22%23ea580c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2230%22%20r%3D%223.9%22%20fill%3D%22%23f59e0b%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2238%22%20r%3D%223.9%22%20fill%3D%22%23fb923c%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M75%2044%20Q80%2036%2085%2044%20L86%2052%20Q80%2056%2074%2052%20Z%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%236a1020%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2256%22%20r%3D%221.8%22%20fill%3D%22%236a1020%22%2F%3E%3Cellipse%20cx%3D%2274%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%222.6%22%20fill%3D%22%233f7d3a%22%20transform%3D%22rotate%28-35%2074%2012%29%22%2F%3E%3Cellipse%20cx%3D%2286%22%20cy%3D%2212%22%20rx%3D%226%22%20ry%3D%222.6%22%20fill%3D%22%233f7d3a%22%20transform%3D%22rotate%2835%2086%2012%29%22%2F%3E%3C%2Fsvg%3E");
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -29,6 +32,7 @@ body{
 body.locked{overflow:hidden}
 img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer}
+.doha,.blessing,.lead,.barat,.bal p{text-wrap:balance}
 
 /* ---------- स्वागत द्वार ---------- */
 #gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
@@ -101,22 +105,26 @@ button{font:inherit;cursor:pointer}
   100%{transform:translate3d(calc(var(--dx)*-.4),110vh,0) rotate(380deg)}
 }
 
-/* ---------- कार्ड का ढाँचा ---------- */
-.stage{display:flex;justify-content:center;padding:18px 10px 60px}
-.sheet{width:100%;max-width:520px}
-.pearl{
-  padding:14px;border-radius:14px;
-  background:radial-gradient(circle,#fbe9ad 0 2.6px,#b98625 3px 4.6px,transparent 5px) center/14px 14px,var(--maroon);
-  box-shadow:0 24px 60px rgba(0,0,0,.5);
-}
+/* ---------- कार्ड का ढाँचा + पतला सजावटी बॉर्डर ---------- */
+.stage{display:flex;justify-content:center;padding:12px 9px 70px}
+.sheet{width:100%;max-width:560px}
 .paper{
-  border-radius:6px;overflow:hidden;padding:0 20px 30px;
+  position:relative;overflow:hidden;border-radius:6px;padding:0 var(--pad) 40px;
   background:
     radial-gradient(circle at 50% 0,rgba(201,151,47,.18),transparent 55%),
     repeating-linear-gradient(45deg,rgba(201,151,47,.05) 0 2px,transparent 2px 12px),
     var(--paper);
-  box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 6px var(--paper),inset 0 0 0 7px rgba(201,151,47,.6);
+  box-shadow:0 0 0 2px #c9972f,0 0 0 5px var(--wine),0 0 0 6.5px #e2b64f,0 26px 60px rgba(0,0,0,.55);
 }
+.paper::before,.paper::after{content:"";position:absolute;pointer-events:none;z-index:2}
+.paper::before{inset:8px;border:2px solid var(--gold);border-radius:3px}
+.paper::after{inset:13px;border:1px solid var(--gold-dk);border-radius:2px;opacity:.75}
+.cn{position:absolute;width:58px;height:58px;z-index:3;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(61,9,18,.3))}
+.cn.tl{top:3px;left:3px}
+.cn.tr{top:3px;right:3px;transform:scaleX(-1)}
+.cn.bl{bottom:3px;left:3px;transform:scaleY(-1)}
+.cn.br{bottom:3px;right:3px;transform:scale(-1)}
+
 section,header,footer{padding-top:34px}
 .h{
   font-family:var(--display);font-weight:400;text-align:center;color:var(--maroon);
@@ -132,7 +140,7 @@ section,header,footer{padding-top:34px}
 .rule::before,.rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 
 /* ---------- शुरुआत ---------- */
-.hero{text-align:center;padding-top:44px}
+.hero{text-align:center;padding-top:50px}
 .om.small{width:58px;height:58px;font-size:32px;margin:0 auto;animation:none;box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--gold)}
 .kicker{margin-top:14px;color:var(--gold-dk);font-size:1.05rem}
 .title{
@@ -140,33 +148,42 @@ section,header,footer{padding-top:34px}
   color:var(--maroon);text-shadow:0 2px 0 rgba(201,151,47,.35);margin:2px 0 4px;
 }
 .lead{max-width:24ch;margin:0 auto;font-size:1.12rem}
-.scroll-hint{margin:22px auto 0;width:22px;height:36px;border:2px solid var(--gold);border-radius:14px;position:relative}
-.scroll-hint span{position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold-dk);animation:wheel 1.8s infinite}
-@keyframes wheel{60%{transform:translateY(12px);opacity:0}}
+.hint{display:block;width:16px;height:16px;margin:22px auto 0;border-right:3px solid var(--gold);border-bottom:3px solid var(--gold);transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px) rotate(45deg)}}
+
+/* ---------- तोरण (फूलों की झालर) ---------- */
+.toran{
+  height:68px;margin:14px 0 0;background:var(--toran) 0 0/auto 68px round no-repeat;
+  filter:drop-shadow(0 6px 5px rgba(61,9,18,.25));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+}
 
 /* ---------- फोटो फ्रेम ---------- */
-:root{--pearls:radial-gradient(circle,#fff3c9 0 2.3px,#b98625 2.8px 4.3px,transparent 4.8px) center/13px 13px,linear-gradient(#6a1020,#4a0b17)}
 .frame{position:relative}
-.frame-in{overflow:hidden;background:var(--cream)}
+.frame-in{position:relative;overflow:hidden;background:var(--cream)}
+.frame-in::after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(246,221,147,.95);border-radius:inherit;pointer-events:none;box-shadow:0 0 0 1px rgba(106,16,32,.35)}
 .frame-in img{width:100%;height:100%;object-fit:cover}
-.toran{display:block;width:calc(100% + 40px);height:auto;margin:0 -20px 4px;filter:drop-shadow(0 6px 6px rgba(61,9,18,.25))}
 .crown,.drop{position:absolute;left:50%;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(61,9,18,.4))}
-.crown{width:104px;height:66px;margin-left:-52px;top:-48px}
-.crown.sm{width:64px;height:41px;margin-left:-32px;top:-29px}
-.drop{width:54px;height:35px;margin-left:-27px;bottom:-27px;transform:rotate(180deg)}
+.crown{width:100px;height:64px;margin-left:-50px;top:-52px}
+.crown.sm{width:60px;height:38px;margin-left:-30px;top:-32px}
+.drop{width:50px;height:32px;margin-left:-25px;bottom:-30px;transform:rotate(180deg)}
 
-/* जोड़ी का फ्रेम: मेहराब + मोतियों की माला */
-.couple{padding-top:0}
+.showcase{display:flex;flex-direction:column;padding-top:0}
+/* जोड़ी का फ्रेम: पतला सुनहरा मेहराब + बारीक बिंदियों की किनारी */
 .arch{
-  margin:34px auto 0;padding:20px;border-radius:50% 50% 20px 20px / 20% 20% 20px 20px;
-  background:var(--pearls);
-  box-shadow:0 0 0 3px #f3d98b,0 0 0 6px #9a6c14,0 0 0 8px #f3d98b,0 22px 40px rgba(61,9,18,.38);
+  align-self:center;width:100%;max-width:440px;margin:50px auto 0;padding:8px;
+  border-radius:50% 50% 16px 16px / 19% 19% 16px 16px;background:var(--gold-grad);
+  box-shadow:0 0 0 2px #6a1020,0 0 0 4px #f3d98b,0 20px 36px rgba(61,9,18,.35);
 }
-.arch .frame-in{aspect-ratio:3/4;border:4px solid #e2b64f;border-radius:50% 50% 8px 8px / 19% 19% 8px 8px;box-shadow:0 0 0 3px #6a1020,inset 0 0 0 2px #6a1020}
+.arch::before{
+  content:"";position:absolute;inset:-12px;border:2px dotted #b98625;border-radius:inherit;pointer-events:none;
+}
+.arch .frame-in{aspect-ratio:3/4;border:2px solid #6a1020;border-radius:50% 50% 8px 8px / 18% 18% 8px 8px}
 .arch .frame-in img{object-position:center 18%}
 
 /* नाम */
-.names{margin-top:46px;text-align:center}
+.names{margin-top:50px;text-align:center}
 .who{display:flex;flex-direction:column;align-items:center}
 .hon{font-size:1.1rem;color:var(--gold-dk)}
 .nm{font-family:var(--display);font-size:clamp(2.6rem,12vw,3.5rem);line-height:1.2;color:var(--maroon);text-shadow:0 2px 0 rgba(201,151,47,.3)}
@@ -179,49 +196,41 @@ section,header,footer{padding-top:34px}
   background:var(--gold-grad);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--gold)
 }
 
-/* अलग-अलग फोटो */
-.singles{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding-top:58px}
-.single{text-align:center;filter:drop-shadow(0 14px 12px rgba(61,9,18,.3))}
+/* अलग-अलग फोटो: मोबाइल पर आमने-सामने (ज़िगज़ैग), ताकि फोटो बड़ी दिखे */
+.singles{display:flex;flex-direction:column;gap:26px;padding-top:58px}
+.single{width:66%;max-width:300px;filter:drop-shadow(0 14px 12px rgba(61,9,18,.3))}
+.single:nth-child(1){align-self:flex-start}
+.single:nth-child(2){align-self:flex-end}
 .single .frame-in{aspect-ratio:4/5}
-.single figcaption{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.single figcaption small{font-size:.9rem;color:var(--gold-dk)}
-.plate{
-  font-family:var(--display);font-weight:400;font-size:1.25rem;line-height:1.3;color:var(--gold-lt);
-  padding:4px 18px 6px;border-radius:999px;background:linear-gradient(#6a1020,#4a0b17);
-  box-shadow:0 0 0 2px #e2b64f,0 0 0 4px #6a1020
-}
-/* दुल्हन: मेहराब + मोती + कमल */
+/* दुल्हन: पतला मेहराब + कमल */
 .frame.bride{
-  padding:13px;border-radius:50% 50% 14px 14px / 16% 16% 14px 14px;background:var(--pearls);
-  box-shadow:0 0 0 2.5px #f3d98b,0 0 0 5px #9a6c14,0 0 0 6.5px #f3d98b;
+  padding:6px;border-radius:50% 50% 12px 12px / 16% 16% 12px 12px;background:var(--gold-grad);
+  box-shadow:0 0 0 2px #6a1020,0 0 0 3.5px #f3d98b;
 }
-.frame.bride .frame-in{border:3px solid #e2b64f;border-radius:50% 50% 6px 6px / 14% 14% 6px 6px;box-shadow:0 0 0 2px #6a1020}
-/* दूल्हा: कटे कोनों वाला राजसी फ्रेम */
+.frame.bride::before{content:"";position:absolute;inset:-9px;border:2px dotted #b98625;border-radius:inherit;pointer-events:none}
+.frame.bride .frame-in{border:2px solid #6a1020;border-radius:50% 50% 6px 6px / 14% 14% 6px 6px}
+.frame.bride .frame-in::after{inset:4px}
+/* दूल्हा: कटे कोनों वाला पतला राजसी फ्रेम */
 .frame.groom{
-  --cut:20px;padding:13px;background:var(--pearls);
+  --cut:16px;padding:6px;background:var(--gold-grad);
   clip-path:polygon(var(--cut) 0,calc(100% - var(--cut)) 0,100% var(--cut),100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,var(--cut) 100%,0 calc(100% - var(--cut)),0 var(--cut));
 }
-.frame.groom::before{
-  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-  background:linear-gradient(135deg,#f8e3a0,#c9972f 40%,#f3d98b 60%,#9a6c14);
-  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  padding:3px;
-}
 .frame.groom .frame-in{
-  border:3px solid #e2b64f;box-shadow:0 0 0 2px #6a1020;
-  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+  border:2px solid #6a1020;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
 }
-.jewel{position:absolute;left:50%;z-index:3;width:12px;height:12px;margin-left:-6px;background:var(--gold-grad);transform:rotate(45deg);box-shadow:0 0 0 2px #6a1020}
-.jewel.t{top:-1px}.jewel.b{bottom:-1px}
+.frame.groom .frame-in::after{inset:4px;border-radius:0}
+.jewel{position:absolute;left:50%;z-index:3;width:10px;height:10px;margin-left:-5px;background:#6a1020;transform:rotate(45deg);box-shadow:0 0 0 1.5px #f3d98b}
+.jewel.t{top:0}.jewel.b{bottom:0}
 
 /* ---------- निमंत्रण ---------- */
 .invite{text-align:center}
 .blessing{font-size:1.12rem;max-width:30ch;margin:0 auto}
+.dohas{display:block}
 .doha{margin-top:14px;font-size:1rem;color:var(--maroon);font-style:italic}
 
 /* ---------- काउंटडाउन ---------- */
-.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px;margin:0 auto}
 .clock div{
   text-align:center;padding:12px 2px 8px;border-radius:12px;color:var(--gold-lt);
   background:linear-gradient(180deg,var(--maroon),var(--wine));
@@ -231,33 +240,35 @@ section,header,footer{padding-top:34px}
 .clock span{font-size:.85rem;color:#fff3d1}
 .clock.done{display:block;text-align:center;font-family:var(--display);font-size:1.4rem;color:var(--maroon)}
 
-/* ---------- कार्यक्रम ---------- */
-.timeline{list-style:none;position:relative;padding:4px 0}
-.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--gold),var(--gold-dk))}
-.ev{position:relative;width:calc(50% - 22px);margin-bottom:16px;padding:12px 12px 10px;border-radius:14px;text-align:center;background:#fffdf5;box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 18px rgba(61,9,18,.12)}
-.ev:nth-child(odd){margin-right:auto}
-.ev:nth-child(even){margin-left:auto}
-.ev::after{content:"";position:absolute;top:22px;width:14px;height:14px;border-radius:50%;background:var(--gold-grad);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--maroon)}
-.ev:nth-child(odd)::after{right:-30px}
-.ev:nth-child(even)::after{left:-30px}
-.ev i{font-style:normal;font-size:1.6rem;display:block;line-height:1.2}
-.ev h4{font-family:var(--display);font-weight:400;font-size:1.12rem;color:var(--maroon);line-height:1.3}
-.ev p{font-size:.88rem;line-height:1.45}
+/* ---------- कार्यक्रम: मोबाइल पर एक के नीचे एक ---------- */
+.timeline{list-style:none;position:relative;padding:4px 0 4px 30px}
+.timeline::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--gold),var(--gold-dk))}
+.ev{position:relative;margin-bottom:14px;padding:12px 14px 10px;border-radius:14px;text-align:center;background:#fffdf5;box-shadow:inset 0 0 0 1.5px var(--gold),0 8px 18px rgba(61,9,18,.12)}
+.ev::after{content:"";position:absolute;top:24px;left:-27px;width:14px;height:14px;border-radius:50%;background:var(--gold-grad);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--maroon)}
+.ev i{font-style:normal;font-size:1.7rem;display:block;line-height:1.2}
+.ev h4{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--maroon);line-height:1.3}
+.ev p{font-size:.95rem;line-height:1.5}
 .ev p.t{margin-top:4px;padding-top:4px;border-top:1px dashed var(--gold);font-weight:700;color:var(--maroon)}
 .barat{margin-top:12px;padding:14px;border-radius:12px;text-align:center;background:var(--cream);box-shadow:inset 0 0 0 1.5px var(--gold);font-size:.98rem}
 
-/* ---------- गैलरी स्लाइडर ---------- */
-.slider{position:relative;overflow:hidden;border-radius:18px;padding:14px;background:var(--pearls);box-shadow:0 0 0 3px #f3d98b,0 0 0 6px #9a6c14,0 0 0 8px #f3d98b,0 16px 30px rgba(61,9,18,.32)}
-.viewport{overflow:hidden;border-radius:8px;padding:2px}
+/* ---------- गैलरी स्लाइडर (बिना तीर, साइड स्लाइड) ---------- */
+.slider{
+  --per:1;--gap:0px;position:relative;overflow:hidden;border-radius:14px;padding:6px;
+  background:var(--gold-grad);box-shadow:0 0 0 2px #6a1020,0 0 0 3.5px #f3d98b,0 14px 28px rgba(61,9,18,.3);
+}
+.viewport{overflow:hidden;border-radius:9px}
 .track{display:flex;transition:transform .8s cubic-bezier(.65,0,.2,1);touch-action:pan-y}
-.slide{min-width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:3px solid #e2b64f;box-shadow:0 0 0 2px #6a1020;background:var(--cream)}
-.slide img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.slide{flex:0 0 calc(100% / var(--per));padding:0 var(--gap)}
+.pic{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:2px solid #6a1020;background:var(--cream)}
+.pic::after{content:"";position:absolute;inset:5px;border:1.5px solid rgba(246,221,147,.95);border-radius:5px;pointer-events:none;box-shadow:0 0 0 1px rgba(106,16,32,.35)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
 .dots button{width:10px;height:10px;padding:0;border:0;border-radius:50%;background:rgba(201,151,47,.4);transition:all .3s}
 .dots button.on{width:26px;border-radius:6px;background:var(--maroon)}
 
 /* ---------- नामावली (और देखें) ---------- */
-details{margin-bottom:10px;border-radius:12px;background:#fffdf5;box-shadow:inset 0 0 0 1.5px var(--gold);overflow:hidden}
+#lists{display:grid;grid-template-columns:1fr;gap:10px;align-items:start}
+details{border-radius:12px;background:#fffdf5;box-shadow:inset 0 0 0 1.5px var(--gold);overflow:hidden}
 summary{
   list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;
   min-height:48px;padding:10px 16px;font-family:var(--display);font-size:1.12rem;color:var(--maroon);cursor:pointer;
@@ -300,10 +311,8 @@ details[open] summary{background:var(--cream)}
 .reveal[data-from="left"]{transform:translateX(-70px)}
 .reveal[data-from="right"]{transform:translateX(70px)}
 .reveal[data-from="up"]{transform:translateY(34px)}
-.reveal.in{opacity:1;transform:none}
-.ev.reveal:nth-child(odd){transform:translateX(-60px)}
-.ev.reveal:nth-child(even){transform:translateX(60px)}
-.ev.reveal.in{transform:none}
+.ev.reveal{transform:translateX(56px)}
+.reveal.in,.ev.reveal.in{opacity:1;transform:none}
 
 #toast{
   position:fixed;left:50%;bottom:76px;z-index:120;transform:translate(-50%,20px);opacity:0;pointer-events:none;
@@ -312,11 +321,119 @@ details[open] summary{background:var(--cream)}
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
-@media (min-width:600px){
+/* ---------- छोटे मोबाइल ---------- */
+@media (max-width:380px){
+  :root{--pad:20px}
+  .stage{padding-left:6px;padding-right:6px}
+  .nm{font-size:2.4rem}
+  .doha{font-size:.95rem}
+}
+
+/* ---------- टैबलेट (थोड़ी चौड़ी स्क्रीन) ---------- */
+@media (min-width:600px) and (max-width:899px){
+  .sheet{max-width:620px}
+  :root{--pad:36px}
+  .toran{height:84px;background-size:auto 84px}
   .actions{flex-direction:row;flex-wrap:wrap;justify-content:center}
   .calls{flex-direction:row}
   .actions .btn{width:auto}
 }
+
+/* =====================================================
+   डेस्कटॉप / बड़ी स्क्रीन — पूरी चौड़ाई का लेआउट
+   ===================================================== */
+@media (min-width:900px){
+  html{font-size:112.5%}
+  :root{--pad:72px}
+  .stage{padding:22px 22px 90px}
+  .sheet{max-width:1360px}
+  .paper{padding-bottom:64px;border-radius:8px}
+  .paper::before{inset:12px}
+  .paper::after{inset:19px}
+  .cn{width:86px;height:86px}
+  section,header,footer{padding-top:64px}
+
+  /* स्वागत द्वार */
+  .gate-body{max-width:760px;gap:14px}
+  .om{width:120px;height:120px;font-size:66px}
+  .welcome{font-size:clamp(5rem,8vw,8.5rem)}
+  .gate-small{font-size:1.4rem}
+  .gate-sub{font-size:2.3rem}
+  .gate-tiny{font-size:1.25rem;max-width:none}
+  #openBtn{min-height:58px;padding:12px 40px;font-size:1.35rem;margin-top:22px}
+
+  /* शुरुआत */
+  .hero{padding-top:70px}
+  .om.small{width:76px;height:76px;font-size:42px}
+  .title{font-size:clamp(4.4rem,7vw,6.4rem)}
+  .lead{max-width:none;font-size:1.4rem}
+  .toran{height:96px;margin-top:20px;background-size:auto 96px}
+
+  /* फोटो + नाम: तीन हिस्से — बीच में जोड़ी, दोनों तरफ दुल्हन और दूल्हा, नीचे सबके नाम */
+  .showcase,.names{--cols:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);--gap:44px}
+  .showcase{
+    display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);row-gap:38px;
+    grid-template-areas:"bride photo groom" "names names names";
+    align-items:center;justify-items:center;
+  }
+  .arch{grid-area:photo;width:100%;max-width:none;margin:62px 0 0;padding:10px}
+  .singles{display:contents}
+  .single:nth-child(n){width:min(270px,100%);max-width:none;align-self:center;margin-top:48px}
+  .single:nth-child(1){grid-area:bride}
+  .single:nth-child(2){grid-area:groom}
+  .names{
+    grid-area:names;width:100%;margin:6px 0 0;
+    display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:center;
+  }
+  .nm{font-size:clamp(2rem,3vw,3.6rem)}
+  .hon{font-size:1.2rem}
+  .par{font-size:.98rem}
+  .sang{margin:0}
+  .sang::before,.sang::after{width:clamp(24px,4vw,64px)}
+  .sang span{font-size:1.7rem;padding:3px 30px 5px}
+
+  /* निमंत्रण */
+  .blessing{max-width:44ch;font-size:1.3rem}
+  .dohas{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:980px;margin:0 auto}
+  .doha{font-size:1.15rem}
+
+  /* काउंटडाउन */
+  .clock{max-width:660px;gap:16px}
+  .clock b{font-size:2.6rem}
+  .clock div{padding:18px 4px 12px}
+
+  /* कार्यक्रम: पाँचों एक कतार में */
+  .timeline{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;padding:40px 0 0}
+  .timeline::before{left:0;right:0;top:14px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,transparent,var(--gold) 6%,var(--gold-dk) 94%,transparent)}
+  .ev{margin:0;padding:18px 12px 14px}
+  .ev::after{left:50%;top:-34px;margin-left:-7px}
+  .ev h4{font-size:1.3rem}
+  .ev.reveal{transform:translateY(36px)}
+  .reveal.in,.ev.reveal.in{opacity:1;transform:none}
+  .barat{margin-top:26px;font-size:1.1rem;max-width:900px;margin-left:auto;margin-right:auto}
+
+  /* गैलरी: एक साथ तीन फोटो साइड में स्लाइड होती हैं */
+  .gallery .slider{--per:3;--gap:6px;max-width:1040px;margin:0 auto;padding:7px 1px}
+  .gallery .dots{margin-top:18px}
+
+  /* नामावली: दो कॉलम */
+  #lists{grid-template-columns:1fr 1fr;gap:14px 20px;max-width:1040px;margin:0 auto}
+  summary{font-size:1.2rem;min-height:56px}
+  .lbody{font-size:1.02rem}
+
+  /* संपर्क और बाल मनुहार */
+  .actions{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px}
+  .calls{flex-direction:row;gap:14px}
+  .actions .btn{width:auto}
+  .host{font-size:1.6rem}
+  .bal p{max-width:760px;margin:0 auto;font-size:1.3rem}
+  .chips{margin-top:18px}
+}
+
+@media (min-width:1500px){
+  html{font-size:125%}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}

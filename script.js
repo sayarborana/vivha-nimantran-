@@ -32,10 +32,6 @@
     $("gName").textContent = C.groom.name;
     $("gGrand").textContent = "(" + C.groom.grand + ")";
     $("gFather").textContent = "(" + C.groom.father + ")";
-    $("bTitle2").textContent = C.bride.title;
-    $("bName2").textContent = C.bride.name;
-    $("gTitle2").textContent = C.groom.title;
-    $("gName2").textContent = C.groom.name;
   }
 
   /* ---------- कार्यक्रम ---------- */
@@ -102,23 +98,35 @@
     });
   }
 
-  /* ---------- गैलरी स्लाइडर (साइड स्लाइड) ---------- */
+  /* ---------- गैलरी स्लाइडर (बिना तीर, साइड स्लाइड) ---------- */
   function slider() {
     var track = $("track"), dots = $("dots"), box = $("slider");
-    var n = C.photos.length, i = 0, timer, startX = null;
-    C.photos.forEach(function (p, k) {
-      var s = el("div", "slide");
+    var n = C.photos.length, i = 0, per = 1, timer, startX = null;
+    C.photos.forEach(function (p) {
+      var s = el("div", "slide"), pic = el("div", "pic");
       var im = document.createElement("img");
       im.src = p.src; im.alt = p.alt; im.loading = "lazy";
-      s.appendChild(im); track.appendChild(s);
-      var b = document.createElement("button");
-      b.type = "button"; b.setAttribute("aria-label", "फोटो " + (k + 1));
-      b.addEventListener("click", function () { go(k, true); });
-      dots.appendChild(b);
+      pic.appendChild(im); s.appendChild(pic); track.appendChild(s);
     });
+    function positions() { return Math.max(1, n - per + 1); }
+    function build() {
+      per = Math.min(window.innerWidth >= 900 ? 3 : 1, n);
+      box.style.setProperty("--per", per);
+      dots.innerHTML = "";
+      for (var k = 0; k < positions(); k++) {
+        (function (k) {
+          var b = document.createElement("button");
+          b.type = "button"; b.setAttribute("aria-label", "फोटो " + (k + 1));
+          b.addEventListener("click", function () { go(k, true); });
+          dots.appendChild(b);
+        })(k);
+      }
+      go(Math.min(i, positions() - 1));
+    }
     function go(k, user) {
-      i = (k + n) % n;
-      track.style.transform = "translateX(" + (-i * 100) + "%)";
+      var m = positions();
+      i = ((k % m) + m) % m;
+      track.style.transform = "translateX(" + (-i * 100 / per) + "%)";
       Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle("on", j === i); });
       if (user) restart();
     }
@@ -132,7 +140,8 @@
       var dx = e.clientX - startX; startX = null;
       if (Math.abs(dx) > 40) go(dx < 0 ? i + 1 : i - 1, true);
     });
-    go(0); restart();
+    var rt; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+    build(); restart();
   }
 
   /* ---------- काउंटडाउन ---------- */
